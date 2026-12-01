@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Molle:ital@1&amp;family=Mouse+Memoirs&amp;family=Nunito+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css?v=20261126-6">
-    <link rel="stylesheet" href="sm.css?v=20261126-2">
+    <link rel="stylesheet" href="sm.css?v=20261201-3">
     <script src="script.js?v=20261123-3" defer></script>
   </head>
   <body class="page-sm">
@@ -243,6 +243,34 @@
         <p class="sm-intro">That choice became a phygital system: a child-facing clip-on companion paired with an app for activity guidance and progress. We explored animal-inspired forms to make the companion feel more familiar and comforting.</p>
         <div class="sm-image-pair"><img class="sm-case-image sm-solution-image" src="Assets/sm/Final%20concept.webp" alt="Front and side views of the animal-inspired clip-on companion with its controls labelled" width="2048" height="1149" loading="lazy" decoding="async"><img class="sm-case-image sm-solution-image" src="Assets/sm/Concept%20flow.webp" alt="Concept diagram showing the companion recording communication attempts, syncing with the app and giving positive feedback" width="1448" height="1086" loading="lazy" decoding="async"></div>
         <div class="sm-three-points"><div><strong>Child</strong><span>A familiar companion during small activities in real settings.</span></div><div><strong>Parent</strong><span>Guidance for the activity and a place to record what happened.</span></div><div><strong>Therapist</strong><span>Goals and progress information to guide the next step.</span></div></div>
+        <div class="sm-device-explainer">
+          <div class="sm-mini-heading"><span class="sm-label">How it could work</span><h3>How the companion listens</h3></div>
+          <p>The proposed companion listens only while an activity is open. It is designed to turn a brief communication attempt into useful details without keeping a full recording.</p>
+          <ol class="sm-device-steps">
+            <li><strong>Ready for an activity</strong><span>A parent starts the activity in the app; the companion is otherwise inactive.</span></li>
+            <li><strong>Notice a voice</strong><span>It filters background noise and checks the sound against the child’s voice profile.</span></li>
+            <li><strong>Keep a short moment</strong><span>For a matching attempt, it briefly processes a few seconds of audio.</span></li>
+            <li><strong>Save the details</strong><span>It extracts details such as time, duration, approximate voice level and number of utterances, then discards the audio.</span></li>
+          </ol>
+          <div class="sm-data-bridge">
+            <h4>From voice to progress in the app</h4>
+            <div class="sm-record-path" aria-label="Saved under child, then activity, then attempt"><span>Child</span><b aria-hidden="true">→</b><span>Activity</span><b aria-hidden="true">→</b><span>Attempt</span></div>
+            <div class="sm-record-sheet">
+              <div class="sm-record-heading"><strong>What one attempt could record</strong><span>Key details, not a full audio recording</span></div>
+              <dl class="sm-record-fields">
+                <div><dt>Date &amp; time</dt><dd>When it happened</dd></div>
+                <div><dt>Voice match</dt><dd>Whether it matched the child</dd></div>
+                <div><dt>Speaking time</dt><dd>How long the child spoke</dd></div>
+                <div><dt>Voice level</dt><dd>Approximate loudness</dd></div>
+                <div><dt>Utterances &amp; pauses</dt><dd>How many, and the gaps between them</dd></div>
+                <div><dt>Words spoken</dt><dd>Optional text</dd></div>
+              </dl>
+              <div class="sm-record-parent"><strong>Parent adds</strong><span>An optional observation and a choice to share the result with the therapist.</span></div>
+            </div>
+            <p class="sm-record-sync">Saved on the phone first · Syncs when a connection returns</p>
+          </div>
+          <p class="sm-concept-caveat">This describes the proposed behavior of the concept, not a validated device or privacy implementation.</p>
+        </div>
       </section>
 
       <section class="sm-section sm-animal-forms" aria-labelledby="sm-animal-forms-title">
@@ -286,9 +314,41 @@
         <div class="sm-section-heading"><span class="sm-label">The final experience</span><h2 id="sm-ui-title">Designing the interface around small steps</h2></div>
         <p class="sm-intro">To keep practice manageable, the prototype moves from Home to a therapist-assigned activity, through the attempt, and then to a saved record. The situation, goal and instructions stay visible so a parent can support the child without having to guess what to do.</p>
         <div class="sm-image-scroll"><img class="sm-case-image" src="Assets/sm/Design%20System.webp" alt="Design system showing the type, colours, components and navigation used in the final interface" width="1600" height="1000" loading="lazy" decoding="async"></div>
-        <p class="sm-prototype-caption">High-fidelity prototype for Task Flow 1 — Completing an Activity</p>
+        <div class="sm-home-exploration">
+          <div class="sm-mini-heading"><span class="sm-label">Design · Home</span><h3>What belongs on Home?</h3></div>
+          <p>One calm screen gives parents what they need today: the assigned activity, this week’s goal, a quick view of progress, audio insight and a way to add an observation. An offline state shows that entries can be saved on the phone and synced later.</p>
+          <div class="sm-home-layout">
+            <img class="sm-home-screen" src="Assets/sm/home%20screen.png" alt="Annotated Home screen showing today’s activity, weekly goal, quick progress, audio insight and the add observation action" width="733" height="1654" loading="lazy" decoding="async">
+            <ul class="sm-home-notes"><li><strong>Today’s activity</strong><span>One clear place to start, with the situation and reward.</span></li><li><strong>This week’s goal</strong><span>The therapist’s focus and planned activities.</span></li><li><strong>Quick progress</strong><span>A short summary with a path to the full Progress view.</span></li><li><strong>Audio insight</strong><span>Useful detail for adults; a gentle response for the child.</span></li><li><strong>Add observation</strong><span>Quick choices first, with an optional private note.</span></li></ul>
+          </div>
+        </div>
+        <h3 class="sm-prototype-caption">High-fidelity prototype for Task Flow 1 — Completing an Activity</h3>
+        <p class="sm-prototype-intro">Follow a therapist-assigned activity from Home through preparation, the child’s attempt, a parent observation and saved results. The flow keeps effort visible without using a timer or score.</p>
+        <a class="sm-prototype-link" href="https://www.figma.com/proto/FVas9yCP7lezI9nJvRXuVE/Selective-Mutism?node-id=3240-14765&amp;t=6v2zCmwKaP0NUTWz-1" target="_blank" rel="noopener noreferrer">Open the interactive Figma prototype <span aria-hidden="true">↗</span></a>
         <div class="sm-image-scroll"><img class="sm-case-image" src="Assets/sm/High%20Fidelity%20Flow.webp" alt="High-fidelity screens for Task Flow 1, from the homepage through activity completion and saved results" width="3200" height="2204" loading="lazy" decoding="async"></div>
+        <ol class="sm-prototype-stages" aria-label="Task Flow 1 screen sequence">
+          <li><strong>Choose</strong><span>Home → assigned activities → activity details</span></li>
+          <li><strong>Prepare</strong><span>Get ready with the parent’s guidance.</span></li>
+          <li><strong>Try</strong><span>Activity in progress, with a break available.</span></li>
+          <li><strong>Reflect</strong><span>Review what Buddy heard, support given and how it went; add an optional observation.</span></li>
+          <li><strong>Save</strong><span>Review the result, choose a sticker and return to Today.</span></li>
+        </ol>
+        <p class="sm-prototype-note">The flow celebrates trying, however it went. Results are proposed to save on the phone first, with sharing controlled by the parent.</p>
         <p class="sm-ui-closing">The goal was never to make speaking a score. It was to make support easier to carry into everyday moments.</p>
+      </section>
+
+      <section class="sm-section sm-research-mapping" aria-labelledby="sm-research-mapping-title">
+        <div class="sm-section-heading"><span class="sm-label">Connecting the evidence</span><h2 id="sm-research-mapping-title">Research to design mapping</h2></div>
+        <p class="sm-intro">The key concept decisions came from patterns in the research. These connections are design intentions to test, not proven outcomes.</p>
+        <div class="sm-mapping-table" role="table" aria-label="Research insights mapped to companion and app decisions">
+          <div class="sm-mapping-row sm-mapping-head" role="row"><span role="columnheader">What we learned</span><span role="columnheader">Companion concept</span><span role="columnheader">Parent app concept</span></div>
+          <div class="sm-mapping-row" role="row"><span role="cell">Children need to feel safe enough to speak.</span><span role="cell">No screen or voice prompts; gentle glow and vibration.</span><span role="cell">A whisper counts. Recognise effort without timers, streaks or scores.</span></div>
+          <div class="sm-mapping-row" role="row"><span role="cell">Communication changes with people and places.</span><span role="cell">A small wearable could travel with the child.</span><span role="cell">Activities are grouped by situation and can move from familiar to less familiar settings.</span></div>
+          <div class="sm-mapping-row" role="row"><span role="cell">Practice between therapy sessions needs structure.</span><span role="cell">Notice brief attempts during an active real-life activity.</span><span role="cell">Therapists assign activities; parents record results and observations.</span></div>
+          <div class="sm-mapping-row" role="row"><span role="cell">Parents and teachers need clear guidance.</span><span role="cell">Simple controls and minimal setup.</span><span role="cell">Step-by-step instructions and warm prompts stay close to the therapist’s goal.</span></div>
+          <div class="sm-mapping-row" role="row"><span role="cell">Small progress can be missed when only speech is counted.</span><span role="cell">A gentle response could acknowledge an attempt.</span><span role="cell">Progress by situation and type of attempt, with stickers and weekly insights.</span></div>
+          <div class="sm-mapping-row" role="row"><span role="cell">Support needs to fit families’ context, language and access.</span><span role="cell">Explore an affordable form with interchangeable skins.</span><span role="cell">Plan for English, Hindi and Marathi, offline use and audio kept on the phone.</span></div>
+        </div>
       </section>
 
       <section class="sm-section sm-reflection" aria-labelledby="sm-reflection-title">
